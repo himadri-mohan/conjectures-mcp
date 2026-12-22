@@ -15,7 +15,7 @@ export function createServer(catalog: Catalog): McpServer {
   const server = new McpServer(
     {
       name: "conjectures-mcp",
-      version: "1.0.0",
+      version: "0.1.0",
     },
     {
       instructions:
