@@ -1,11 +1,20 @@
 {
   "name": "conjectures-mcp",
-  "version": "1.0.0",
-  "description": "MCP server exposing the Claude Conjectures catalog to Claude Desktop, Cursor, and other MCP clients",
+  "version": "0.1.0",
+  "description": "MCP server for the Claude Conjectures catalog, with local daily caching for Claude Desktop, Cursor, and Claude Code",
   "type": "module",
   "license": "MIT",
+  "author": "Himadri Mohan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/himadri-mohan/conjectures-mcp.git"
+  },
+  "homepage": "https://github.com/himadri-mohan/conjectures-mcp",
+  "bugs": {
+    "url": "https://github.com/himadri-mohan/conjectures-mcp/issues"
+  },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "bin": {
     "conjectures-mcp": "./dist/index.js"
@@ -23,14 +32,16 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm test && npm run build"
   },
   "keywords": [
     "mcp",
     "model-context-protocol",
-    "claude",
-    "conjectures",
-    "anthropic"
+    "claude-conjectures",
+    "biology",
+    "bioinformatics",
+    "anthropic",
+    "ai-agents"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

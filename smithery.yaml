@@ -1,0 +1,18 @@
+# Smithery configuration for the local stdio MCP server.
+# Docs: https://smithery.ai/docs/build/project-config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    description: Optional cache settings. No API key is required.
+    properties:
+      cacheDir:
+        type: string
+        description: Override the local cache directory. Defaults to ~/.cache/conjectures-mcp.
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["dist/index.js"],
+      env: config.cacheDir ? { CONJECTURES_CACHE_DIR: config.cacheDir } : {}
+    })
+  exampleConfig: {}
